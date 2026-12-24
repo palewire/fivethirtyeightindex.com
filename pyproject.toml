@@ -36,8 +36,25 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
 ]
 
-[project.optional-dependencies]
-dev = ["pre-commit", "setuptools-scm", "ty", "vulture"]
+[project.scripts]
+fakethirtyeight = "fakethirtyeight.cli:cli"
+
+[project.urls]
+Maintainer = "https://github.com/palewire/"
+Source = "https://github.com/palewire/fivethirtyeightindex.com/"
+Issues = "https://github.com/palewire/fivethirtyeightindex.com/issues/"
+
+[dependency-groups]
+dev = [
+    "click",
+    "pre-commit",
+    "ruff",
+    "setuptools-scm",
+    "twine",
+    "ty",
+    "vulture",
+    "zizmor",
+]
 test = [
     "pytest",
     "pytest-cov",
@@ -63,14 +80,6 @@ notebooks = [
     "openpyxl",
     "altair",
 ]
-
-[project.scripts]
-fakethirtyeight = "fakethirtyeight.cli:cli"
-
-[project.urls]
-Maintainer = "https://github.com/palewire/"
-Source = "https://github.com/palewire/fivethirtyeightindex.com/"
-Issues = "https://github.com/palewire/fivethirtyeightindex.com/issues/"
 
 [tool.setuptools.packages.find]
 where = ["src"]

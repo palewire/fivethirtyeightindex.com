@@ -37,6 +37,22 @@ This repo is often used with multiple `.claude/worktrees/<name>/` clones in para
 - The intermediate `data/` files (`index.csv`, `curated.csv`, `shards/`) are gitignored and don't carry across worktrees. The committed `enriched.csv` + `feed-*.csv` do. If you need a full pipeline locally, either copy from a sibling worktree or rebuild via `crawl` → `merge` → `curate`.
 - Edits made to file paths outside the worktree (e.g. directly under `/Users/.../fivethirtyeight.com/src/`) will not be visible to the worktree's working tree. Always edit under the worktree path.
 
+## Setup and checks
+
+Use the `make` targets, not hand-typed tool commands:
+
+```sh
+make bootstrap   # set up this checkout (or worktree) with locked dependencies
+make check       # fast, non-mutating: diff, ruff, ty, zizmor, suppression inventory
+make verify      # everything CI runs: check + tests + build
+```
+
+`make check` includes a suppression inventory (`scripts/suppression_baseline.json`). Never add a `# noqa` or `# ty: ignore` just to pass a check. If one is truly needed, name the rule, give the reason, and get a reviewer to agree before running `scripts/check_suppression_inventory.py --write-baseline --allow-growth`.
+
+Dev, test and notebook tools live in `[dependency-groups]` in `pyproject.toml`; `uv.lock` is the source of truth. Project skills live in `.github/skills/` (`make link-skills` links them for Claude Code). `make prune-worktrees` lists finished worktrees that are safe to remove.
+
+Workflows `site.yaml` and `thumb-worker.yaml` deploy to GitHub Pages and Cloudflare when their paths change on `main`. Do not edit them casually; `zizmor.yml` lists the findings deliberately left alone there.
+
 ## Verification before declaring done
 
 For pipeline changes:

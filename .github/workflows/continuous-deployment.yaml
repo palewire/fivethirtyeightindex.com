@@ -1,5 +1,8 @@
 name: Continuous deployment
 
+permissions:
+  contents: read
+
 on:
   push:
   workflow_dispatch:
@@ -9,77 +12,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lint-python:
-    name: Lint Python code
+  check:
+    name: Check project
     runs-on: ubuntu-latest
     steps:
-      - id: checkout
-        name: Checkout
-        uses: actions/checkout@v6
-
-      - id: check-ruff
-        name: Check with Ruff
-        uses: astral-sh/ruff-action@v3
+      - name: Checkout
+        uses: actions/checkout@v7
         with:
-          args: "check --exit-zero --verbose"
-
-      - id: format-ruff
-        name: Format with Ruff
-        uses: astral-sh/ruff-action@v3
-        with:
-          args: "format --check --verbose"
-
-  type-check:
-    name: Verify static typing
-    runs-on: ubuntu-latest
-    steps:
-      - id: checkout
-        name: Checkout
-        uses: actions/checkout@v6
+          persist-credentials: false
 
       - name: Setup uv
-        uses: astral-sh/setup-uv@v7
+        uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: "latest"
+          # Exact uv version. Bump by hand; Dependabot does not track it.
+          version: "0.13.8"
           enable-cache: true
-          cache-dependency-glob: "**/pyproject.toml"
+          cache-dependency-glob: "uv.lock"
 
-      - id: install-python-dependencies
-        name: Install Python dependencies
-        run: uv sync --extra dev --frozen
+      - name: Install Python dependencies
+        run: make install-dev
 
-      - id: type-check
-        name: Run type check
-        timeout-minutes: 10
-        run: uv run ty check
+      - name: Run static checks
+        run: make check
 
-  vulture:
-    name: Detect dead code
-    runs-on: ubuntu-latest
-    steps:
-      - id: checkout
-        name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Setup uv
-        uses: astral-sh/setup-uv@v7
-        with:
-          version: "latest"
-          enable-cache: true
-          cache-dependency-glob: "**/pyproject.toml"
-
-      - id: install-python-dependencies
-        name: Install Python dependencies
-        run: uv sync --extra dev --frozen
-
-      # - id: vulture
-      #   name: Run vulture
-      #   timeout-minutes: 10
-      #   run: >-
-      #     uv run vulture
-      #     --min-confidence 90
-      #     --exclude "tests/*,docs/*"
-      #     your_package_name
+      - name: Prune uv cache
+        run: uv cache prune --ci
 
   test-python:
     name: Test Python code
@@ -89,15 +46,18 @@ jobs:
         python: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - id: install-uv
         name: Install uv
-        uses: astral-sh/setup-uv@v7
+        uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: "latest"
+          # Exact uv version. Bump by hand; Dependabot does not track it.
+          version: "0.13.8"
           enable-cache: true
-          cache-dependency-glob: "**/pyproject.toml"
+          cache-dependency-glob: "uv.lock"
 
       - id: install-python
         name: Install Python
@@ -105,8 +65,45 @@ jobs:
 
       - id: install-python-dependencies
         name: Install Python dependencies
-        run: uv sync --extra test --python ${{ matrix.python }}
+        run: make install-test UV_PYTHON=${{ matrix.python }}
 
       - id: tests
         name: Run tests
-        run: uv run --python ${{ matrix.python }} pytest --cov -sv
+        run: make test UV_PYTHON=${{ matrix.python }}
+
+      - name: Prune uv cache
+        run: uv cache prune --ci
+
+  build:
+    name: Build release candidate
+    runs-on: ubuntu-latest
+    needs: [check, test-python]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - id: install-uv
+        name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          # Exact uv version. Bump by hand; Dependabot does not track it.
+          version: "0.13.8"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - id: build
+        name: Build releases
+        run: make build
+
+      - name: Prune uv cache
+        run: uv cache prune --ci
+
+      - id: save
+        name: Save artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-candidate
+          path: ./dist
+          if-no-files-found: error
