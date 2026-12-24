@@ -10,14 +10,14 @@ The repository is split into two pieces that share a tree:
 Install the Python toolchain (uses [uv](https://docs.astral.sh/uv/)) and the Node deps:
 
 ```sh
-make install
+make bootstrap
 make site-install
 ```
 
 Install pre-commit hooks so the linters run on every commit:
 
 ```sh
-uv run pre-commit install
+uv run pre-commit install --install-hooks
 ```
 
 If you want to rebuild the data pipeline from scratch, generate Internet Archive S3-style keys at <https://archive.org/account/s3.php> and add them to a project-local `.env`:
@@ -33,6 +33,8 @@ The CLI auto-loads `.env` on import. The keys are only required for CDX prefix q
 
 ```sh
 # Python checks
+make check         # lint, format check, ty, zizmor, suppression inventory
+make verify        # check + tests + build (what CI runs)
 make test          # pytest with coverage
 make lint          # ruff check
 make format        # ruff format
@@ -62,5 +64,5 @@ Run `fakethirtyeight --help` for the full command list.
 ## Pull requests
 
 - Keep the Python changes and the rebuilt `web/static/data/` files in the same PR when they're causally linked — the data files are part of the change.
-- The CI runs ruff, ty, and pytest across Python 3.11–3.14 on every push.
+- CI runs `make check`, pytest across Python 3.11–3.14, and a build on every push.
 - The site preview deploys automatically on PR via the `site.yaml` workflow.

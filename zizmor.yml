@@ -1,0 +1,15 @@
+rules:
+  # Keep version-tagged Actions references until SHA pinning is adopted.
+  unpinned-uses:
+    disable: true
+  # These workflows deploy the site and the thumbnail worker when they change.
+  # Fixing them would trigger a real deploy, so they are left for a separate,
+  # deliberate change.
+  artipacked:
+    ignore:
+      - lighthouse.yaml
+      - site.yaml
+      - thumb-worker.yaml
+  excessive-permissions:
+    ignore:
+      - site.yaml

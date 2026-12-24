@@ -1,0 +1,200 @@
+{
+  "entries": [
+    {
+      "path": "scripts/worktree_bootstrap.py",
+      "tool": "ruff",
+      "rule": "S603",
+      "reason": "Commands are never shell strings.",
+      "count": 2
+    },
+    {
+      "path": "scripts/worktree_prune.py",
+      "tool": "ruff",
+      "rule": "S603",
+      "reason": "fixed git and gh argument lists, no shell",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/ai2html.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 3
+    },
+    {
+      "path": "src/fakethirtyeight/ai2html.py",
+      "tool": "ruff",
+      "rule": "S603",
+      "reason": "command is built from local executable and paths.",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/articles.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/caption.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/curate.py",
+      "tool": "ty",
+      "rule": "arg-type",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/datasets.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 2
+    },
+    {
+      "path": "src/fakethirtyeight/datasets.py",
+      "tool": "ruff",
+      "rule": "S603",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/download_podcasts.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/duplicates.py",
+      "tool": "ruff",
+      "rule": "ANN001",
+      "reason": "\u2014 iterator of (key, list[row])",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/embeds.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 4
+    },
+    {
+      "path": "src/fakethirtyeight/enrich.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/export.py",
+      "tool": "ty",
+      "rule": "unresolved-import",
+      "reason": "",
+      "count": 3
+    },
+    {
+      "path": "src/fakethirtyeight/feeds.py",
+      "tool": "ruff",
+      "rule": "S314",
+      "reason": "\u2014 Wayback content",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/ia_html_upload.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/ia_html_upload.py",
+      "tool": "ty",
+      "rule": "arg-type",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/ia_image_upload.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 2
+    },
+    {
+      "path": "src/fakethirtyeight/ia_upload.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 2
+    },
+    {
+      "path": "src/fakethirtyeight/images.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 2
+    },
+    {
+      "path": "src/fakethirtyeight/metadata.py",
+      "tool": "ty",
+      "rule": "union-attr",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/podcast_metadata.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/save.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/save_now.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "src/fakethirtyeight/sitemaps.py",
+      "tool": "ruff",
+      "rule": "S314",
+      "reason": "\u2014 Wayback content, trusted enough",
+      "count": 1
+    },
+    {
+      "path": "tests/test_datasets.py",
+      "tool": "ty",
+      "rule": "arg-type",
+      "reason": "",
+      "count": 4
+    },
+    {
+      "path": "tests/test_image_upload.py",
+      "tool": "ty",
+      "rule": "arg-type",
+      "reason": "",
+      "count": 3
+    },
+    {
+      "path": "tests/test_podcast_upload.py",
+      "tool": "ty",
+      "rule": "arg-type",
+      "reason": "",
+      "count": 2
+    }
+  ]
+}
