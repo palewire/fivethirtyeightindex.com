@@ -5,6 +5,8 @@ version: 2
 updates:
   - package-ecosystem: "npm"
     directory: "/web"
+    # Frozen: this project is deliberately pinned. Security alerts only.
+    open-pull-requests-limit: 0
     schedule:
       interval: "monthly"
       time: "06:00"
@@ -20,6 +22,8 @@ updates:
 
   - package-ecosystem: "github-actions"
     directory: "/"
+    # Frozen: this project is deliberately pinned. Security alerts only.
+    open-pull-requests-limit: 0
     schedule:
       interval: "monthly"
       time: "06:00"
