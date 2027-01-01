@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 	import { slugify } from '$lib/data';
 	import type { Entry } from '$lib/types';
 
@@ -193,7 +193,7 @@
 				{#if showByline}<td class="c-byline">
 					{#if entry.authors.length > 0}
 						{#each entry.authors as name, i (name)}
-							<a href="{base}/byline/{slugify(name)}/">{name}</a>{i < entry.authors.length - 1
+							<a href="{basePath()}/byline/{slugify(name)}/">{name}</a>{i < entry.authors.length - 1
 								? ', '
 								: ''}
 						{/each}

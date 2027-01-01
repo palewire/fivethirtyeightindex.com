@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 
 	interface Props {
 		years: number[];
@@ -15,7 +15,7 @@
 <div class="browse-block">
 	<ul class="browse-list">
 		{#each years as year (year)}
-			<li><a href="{base}{hrefPrefix}/{year}/">{year}</a></li>
+			<li><a href="{basePath()}{hrefPrefix}/{year}/">{year}</a></li>
 		{/each}
 	</ul>
 </div>

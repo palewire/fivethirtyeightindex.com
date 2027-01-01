@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 
 	interface Byline {
 		slug: string;
@@ -19,13 +19,13 @@
 	<ul class="browse-list">
 		{#each bylines as b (b.slug)}
 			<li>
-				<a href="{base}/byline/{b.slug}/">{b.name}</a><span class="count"
+				<a href="{basePath()}/byline/{b.slug}/">{b.name}</a><span class="count"
 					>({b.count})</span
 				>
 			</li>
 		{/each}
 		<li class="see-all">
-			<a href="{base}/byline/">See all {total.toLocaleString()} bylines -></a>
+			<a href="{basePath()}/byline/">See all {total.toLocaleString()} bylines -></a>
 		</li>
 	</ul>
 </div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 	import { PodcastTable, SearchBox } from '$lib/components';
 	import type { PageData } from './$types';
 
@@ -29,7 +29,7 @@
 {#if data.series.length > 1}
 	<nav class="month-nav" aria-label="Jump to a podcast series">
 		{#each data.series as series (series.slug)}
-			<a href="{base}/podcast/{series.slug}/">{series.name}</a>
+			<a href="{basePath()}/podcast/{series.slug}/">{series.name}</a>
 		{/each}
 	</nav>
 {/if}

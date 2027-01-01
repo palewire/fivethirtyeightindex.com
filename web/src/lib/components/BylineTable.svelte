@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 
 	interface BylineRow {
 		slug: string;
@@ -25,7 +25,7 @@
 		{#each bylines as b (b.slug)}
 			<tr>
 				<td class="c-title">
-					<a href="{base}/byline/{b.slug}/">{b.name}</a>
+					<a href="{basePath()}/byline/{b.slug}/">{b.name}</a>
 				</td>
 				<td class="c-byline">{b.count.toLocaleString()}</td>
 			</tr>

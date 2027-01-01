@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { PaginatedGraphicGrid, SearchBox } from '$lib/components';
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 	import type { Graphic } from '$lib/types';
 	import type { PageData } from './$types';
 
@@ -35,7 +35,7 @@
 </svelte:head>
 
 <p class="breadcrumb">
-	<a href="{base}/illustrations/year/{data.year}/">{data.year} illustrations</a>
+	<a href="{basePath()}/illustrations/year/{data.year}/">{data.year} illustrations</a>
 </p>
 <h1 class="section-heading">{data.monthName} {data.year} illustrations</h1>
 

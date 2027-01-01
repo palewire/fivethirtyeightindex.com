@@ -7,7 +7,7 @@
  * prerender entry generators use the server-only loaders in $lib/server/data.
  */
 import type { Dataset, Entry, Graphic, Podcast } from './types';
-import { base } from '$app/paths';
+import { basePath } from '$lib/paths';
 
 export interface DataCache {
 	all: Entry[];
@@ -82,31 +82,31 @@ export function slugify(text: string): string {
 }
 
 async function fetchEntries(fetcher: typeof fetch): Promise<Entry[]> {
-	const resp = await fetcher(`${base}/data/articles.json`);
+	const resp = await fetcher(`${basePath()}/data/articles.json`);
 	if (!resp.ok) throw new Error(`failed to load articles.json: ${resp.status}`);
 	return resp.json();
 }
 
 async function fetchDatasets(fetcher: typeof fetch): Promise<Dataset[]> {
-	const resp = await fetcher(`${base}/data/datasets.json`);
+	const resp = await fetcher(`${basePath()}/data/datasets.json`);
 	if (!resp.ok) throw new Error(`failed to load datasets.json: ${resp.status}`);
 	return resp.json();
 }
 
 async function fetchPodcasts(fetcher: typeof fetch): Promise<Podcast[]> {
-	const resp = await fetcher(`${base}/data/podcasts.json`);
+	const resp = await fetcher(`${basePath()}/data/podcasts.json`);
 	if (!resp.ok) throw new Error(`failed to load podcasts.json: ${resp.status}`);
 	return resp.json();
 }
 
 async function fetchGraphics(fetcher: typeof fetch): Promise<Graphic[]> {
-	const resp = await fetcher(`${base}/data/graphics.json`);
+	const resp = await fetcher(`${basePath()}/data/graphics.json`);
 	if (!resp.ok) throw new Error(`failed to load graphics.json: ${resp.status}`);
 	return resp.json();
 }
 
 async function fetchIllustrations(fetcher: typeof fetch): Promise<Graphic[]> {
-	const resp = await fetcher(`${base}/data/illustrations.json`);
+	const resp = await fetcher(`${basePath()}/data/illustrations.json`);
 	if (!resp.ok) throw new Error(`failed to load illustrations.json: ${resp.status}`);
 	return resp.json();
 }

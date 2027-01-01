@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 	import { thumbnailUrl } from '$lib/thumbnail';
 	import type { Graphic } from '$lib/types';
 
@@ -37,7 +37,7 @@
 	<div class="browse-block graphics-link">
 		<ul class="browse-list">
 			<li class="see-all">
-				<a href="{base}{href}">See all {total.toLocaleString()} {label} -></a>
+				<a href="{basePath()}{href}">See all {total.toLocaleString()} {label} -></a>
 			</li>
 		</ul>
 	</div>

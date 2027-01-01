@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { EntryList, SearchBox } from '$lib/components';
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -23,7 +23,7 @@
 </svelte:head>
 
 <p class="breadcrumb">
-	<a href="{base}/year/{data.year}/">{data.year}</a>
+	<a href="{basePath()}/year/{data.year}/">{data.year}</a>
 </p>
 <h1 class="section-heading">{data.monthName} {data.year}</h1>
 

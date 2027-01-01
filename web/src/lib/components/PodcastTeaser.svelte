@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 
 	interface PodcastSeries {
 		slug: string;
@@ -20,13 +20,13 @@
 	<ul class="browse-list">
 		{#each series as s (s.slug)}
 			<li>
-				<a href="{base}/podcast/{s.slug}/">{s.name}</a><span class="count"
+				<a href="{basePath()}/podcast/{s.slug}/">{s.name}</a><span class="count"
 					>({s.count})</span
 				>
 			</li>
 		{/each}
 		<li class="see-all">
-			<a href="{base}/podcast/">See all {total.toLocaleString()} podcasts -></a>
+			<a href="{basePath()}/podcast/">See all {total.toLocaleString()} podcasts -></a>
 		</li>
 	</ul>
 </div>
