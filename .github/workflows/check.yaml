@@ -31,3 +31,14 @@ jobs:
       - run: make install
 
       - run: make verify
+        env:
+          NODE_ENV: production
+          # A made-up value, so the preview shows that the analytics setting still works.
+          PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN: preview-only
+
+      - name: Upload built site for preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-preview
+          path: web/build
+          retention-days: 14
