@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 </script>
 
 <header>
-	<strong><a href="{base}/">fivethirtyeightindex</a></strong>
+	<strong><a href="{basePath()}/">fivethirtyeightindex</a></strong>
 </header>
 
 <style>

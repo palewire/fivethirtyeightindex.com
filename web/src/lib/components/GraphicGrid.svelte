@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 	import { categoryLabel, graphicCategoryGroup, slugify } from '$lib/data';
 	import { thumbnailUrl } from '$lib/thumbnail';
 	import type { Graphic } from '$lib/types';
@@ -72,7 +72,7 @@
 						{#if graphicAuthors.length > 0}
 							by
 							{#each graphicAuthors as name, i (name)}
-								<a href="{base}/byline/{slugify(name)}/">{name}</a>{i < graphicAuthors.length - 1
+								<a href="{basePath()}/byline/{slugify(name)}/">{name}</a>{i < graphicAuthors.length - 1
 									? ', '
 									: ''}
 							{/each}

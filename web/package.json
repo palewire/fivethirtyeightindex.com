@@ -1,26 +1,26 @@
 {
-  "name": "fakethirtyeight-web",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "prepare": "svelte-kit sync || echo \"svelte-kit sync deferred\"",
-    "dev": "vite dev",
-    "build": "svelte-kit sync && vite build",
-    "preview": "vite preview",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
-  },
-  "devDependencies": {
-    "@sveltejs/adapter-static": "^3.0.0",
-    "@sveltejs/kit": "^2.8.0",
-    "@sveltejs/vite-plugin-svelte": "^5.0.0",
-    "@types/node": "^22.0.0",
-    "svelte": "^5.0.0",
-    "svelte-check": "^4.0.0",
-    "typescript": "^5.6.0",
-    "vite": "^6.4.6"
-  },
-  "dependencies": {
-    "minisearch": "^7.1.0"
-  }
+	"name": "fakethirtyeight-web",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"prepare": "svelte-kit sync || echo \"svelte-kit sync deferred\"",
+		"dev": "vite dev",
+		"build": "svelte-kit sync && vite build",
+		"preview": "vite preview",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.1.1",
+		"@sveltejs/vite-plugin-svelte": "^7.3.0",
+		"@types/node": "^22.0.0",
+		"svelte": "^5.57.1",
+		"svelte-check": "^4.7.0",
+		"typescript": "^6.0.0",
+		"vite": "^8.0.12"
+	},
+	"dependencies": {
+		"minisearch": "^7.1.0"
+	}
 }

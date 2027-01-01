@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { env } from '$env/dynamic/public';
+	import { PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN } from '$app/env/public';
 	import type { Snippet } from 'svelte';
 	import '../app.css';
 	import { SiteFooter, SiteHeader, Tagline } from '$lib/components';
@@ -12,7 +12,7 @@
 	const SOCIAL_TITLE = 'fivethirtyeightindex.com';
 	const SOCIAL_DESCRIPTION =
 		'An index of fivethirtyeight.com articles, datasets, podcasts, graphics and illustrations.';
-	const CLOUDFLARE_TOKEN = env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN || '';
+	const CLOUDFLARE_TOKEN = PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN;
 	const CLOUDFLARE_BEACON = JSON.stringify({
 		token: CLOUDFLARE_TOKEN
 	});

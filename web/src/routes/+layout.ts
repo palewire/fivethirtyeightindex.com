@@ -1,4 +1,4 @@
-import { base } from '$app/paths';
+import { basePath } from '$lib/paths';
 import type { LayoutLoad } from './$types';
 
 // Pre-render every route. adapter-static will emit pure HTML on build.
@@ -10,7 +10,7 @@ interface MetaTotal {
 }
 
 async function loadMetaTotal(fetcher: typeof fetch, path: string): Promise<number> {
-	const resp = await fetcher(`${base}/data/${path}`);
+	const resp = await fetcher(`${basePath()}/data/${path}`);
 	if (!resp.ok) return 0;
 	const meta = (await resp.json()) as MetaTotal;
 	return meta.total;

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { PaginatedGraphicGrid, SearchBox } from '$lib/components';
 	import { monthLabel } from '$lib/data';
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 	import type { Graphic } from '$lib/types';
 	import type { PageData } from './$types';
 
@@ -35,13 +35,13 @@
 	<title>{data.year} illustrations — fivethirtyeightindex.com</title>
 </svelte:head>
 
-<p class="eyebrow"><a href="{base}/illustrations/">All illustrations</a></p>
+<p class="eyebrow"><a href="{basePath()}/illustrations/">All illustrations</a></p>
 <h1 class="section-heading">{data.year} illustrations</h1>
 
 {#if data.months.length > 1}
 	<nav class="month-nav" aria-label="Jump to a month">
 		{#each data.months as ym (ym)}
-			<a href="{base}/illustrations/year/{data.year}/{ym.slice(5)}/">{monthLabel(ym.slice(5))}</a>
+			<a href="{basePath()}/illustrations/year/{data.year}/{ym.slice(5)}/">{monthLabel(ym.slice(5))}</a>
 		{/each}
 	</nav>
 {/if}

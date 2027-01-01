@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { EntryList, SearchBox } from '$lib/components';
 	import { monthLabel } from '$lib/data';
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -28,7 +28,7 @@
 {#if data.months.length > 1}
 	<nav class="month-nav" aria-label="Jump to a month">
 		{#each data.months as ym (ym)}
-			<a href="{base}/year/{data.year}/{ym.slice(5)}/">{monthLabel(ym.slice(5))}</a>
+			<a href="{basePath()}/year/{data.year}/{ym.slice(5)}/">{monthLabel(ym.slice(5))}</a>
 		{/each}
 	</nav>
 {/if}

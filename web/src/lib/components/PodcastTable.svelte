@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 	import type { Podcast } from '$lib/types';
 
 	interface Props {
@@ -139,7 +139,7 @@
 					<a href={podcast.url} rel="noopener external" target="_blank">{podcast.title}</a>
 				</td>
 				{#if showSeries}<td class="c-series">
-					<a href="{base}/podcast/{podcast.series_slug}/">{podcast.series}</a>
+					<a href="{basePath()}/podcast/{podcast.series_slug}/">{podcast.series}</a>
 				</td>{/if}
 			</tr>
 		{/each}

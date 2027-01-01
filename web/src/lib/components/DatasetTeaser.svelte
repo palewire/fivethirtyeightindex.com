@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { basePath } from '$lib/paths';
 	import type { Dataset } from '$lib/types';
 
 	interface Props {
@@ -26,7 +26,7 @@
 			</li>
 		{/each}
 		<li class="see-all">
-			<a href="{base}/dataset/">See all {total.toLocaleString()} datasets -></a>
+			<a href="{basePath()}/dataset/">See all {total.toLocaleString()} datasets -></a>
 		</li>
 	</ul>
 </div>
