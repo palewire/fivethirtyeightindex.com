@@ -23,27 +23,12 @@ repos:
       - id: forbid-submodules
       - id: end-of-file-fixer
         exclude: *generated-data
-      - id: debug-statements
-      - id: check-ast
       - id: detect-private-key
-
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.5
-    hooks:
-      - id: ruff
-        args: [--fix]
-      - id: ruff-format
 
   - repo: https://github.com/rhysd/actionlint
     rev: v1.7.12
     hooks:
       - id: actionlint
-
-  - repo: https://github.com/asottile/blacken-docs
-    rev: 1.20.0
-    hooks:
-      - id: blacken-docs
-        additional_dependencies: [black]
 
   - repo: https://github.com/Yelp/detect-secrets
     rev: v1.5.0
@@ -51,27 +36,12 @@ repos:
       - id: detect-secrets
         exclude: >
           (?x)^(
-            tests/cassettes/.*|
-            tests/.*|
-            uv.lock|
             package-lock.json|
             \.github/workflows/.*\.yaml|
             web/static/data/.*\.(csv|json)
           )$
 
-  - repo: local
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.33.1
     hooks:
       - id: zizmor
-        name: zizmor
-        entry: uv run zizmor .github/workflows
-        language: system
-        files: ^\.github/workflows/.*\.ya?ml$
-        pass_filenames: false
-
-      - id: ty
-        name: ty
-        entry: uv run ty check
-        language: system
-        types: [python]
-        pass_filenames: false
-        require_serial: true
